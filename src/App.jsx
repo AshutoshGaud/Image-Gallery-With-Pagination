@@ -1,5 +1,6 @@
 import React,{useEffect} from 'react'
 import axios from 'axios'
+import Galaxy from './components/Galaxy'
 //axios ek popular JavaScript library hai jo HTTP requests bhejne ke liye use hoti hai. Ye promise-based hoti hai aur ye browser aur Node.js dono me kaam karti hai. Ye humare liye API se data fetch karne ka kaam karti hai.
 
 
@@ -53,11 +54,12 @@ else if(userData.length > 0){
 }
 
   return (
-    <div className='h-screen  overflow-auto bg-black text-white '>
-      <div className='flex flex-wrap gap-4 ml-6 mt-4'>
+
+   <div className='min-h-screen flex flex-col bg-black text-white'>
+      <div className='relative z-10 flex-1 flex flex-wrap gap-4 ml-6 mt-4'>
         {printUserData}
       </div>
-      <div className='flex justify-center items-center gap-6 p-4'>
+      <div className='relative z-10 flex justify-center items-center gap-6 p-4'>
 
       {/* Prev button ko tabhi enable karna chahiye jab index ki value 1 se badi ho, taki user pehle page par wapas na ja sake. Agar index ki value 1 hai, to Prev button disable ho jaye. */}
         <button onClick={() => index > 1 && setIndex(index - 1)} className='bg-blue-500 text-white px-4 py-2 rounded-md hover:bg-pink-600'>Prev</button>
@@ -68,6 +70,30 @@ else if(userData.length > 0){
         <button onClick={() => setIndex(index + 1)} className='bg-blue-500 text-white px-4 py-2 rounded-md hover:bg-pink-600'>Next</button>
 
       </div>
+      <div className="fixed inset-0 z-0 pointer-events-none">
+        <Galaxy />
+      </div>
+
+
+<footer className="text-center py-5 mt-8 border-t border-gray-700">
+  <p className="text-gray-400 text-sm">
+    Designed & Developed by
+  </p>
+
+  <a
+    href="https://github.com/AshutoshGaud"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-white font-semibold hover:text-blue-400 transition"
+  >
+    Ashutosh Gaud
+  </a>
+
+  <p className="text-gray-500 text-xs mt-2">
+    © 2026 All Rights Reserved.
+  </p>
+</footer>
+
 
     </div>
   )
